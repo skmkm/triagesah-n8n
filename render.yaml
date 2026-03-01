@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: triagesah-n8n
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: N8N_HOST
+        value: 0.0.0.0
+      - key: N8N_PORT
+        value: 5678
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_USER_FOLDER
+        value: /data/.n8n
+      - key: N8N_DIAGNOSTICS_ENABLED
+        value: false
+      - key: GENERIC_TIMEZONE
+        value: Africa/Casablanca
+      - key: TZ
+        value: Africa/Casablanca
+      - key: WEBHOOK_URL
+        value: https://triagesah-n8n.onrender.com/
+      # Set these in Render dashboard — do NOT commit passwords to GitHub
+      # - key: N8N_BASIC_AUTH_ACTIVE
+      #   value: true
+      # - key: N8N_BASIC_AUTH_USER
+      #   value: admin
+      # - key: N8N_BASIC_AUTH_PASSWORD
+      #   value: YOUR_PASSWORD
